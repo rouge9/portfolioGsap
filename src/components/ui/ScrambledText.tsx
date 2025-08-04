@@ -72,11 +72,7 @@ const ScrambledText: React.FC<ScrambledTextProps> = ({
   }, [radius, duration, speed, scrambleChars]);
 
   return (
-    <div
-      ref={rootRef}
-      className={` font-mono  text-white ${className}`}
-      style={style}
-    >
+    <div ref={rootRef} className={` font-mono ${className}`} style={style}>
       <p>{children}</p>
     </div>
   );
