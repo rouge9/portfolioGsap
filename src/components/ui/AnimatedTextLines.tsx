@@ -22,7 +22,6 @@ export const AnimatedTextLines = ({ text, className }) => {
           scrub: true,
           start: "top bottom",
           end: "bottom 60%",
-          markers: true,
         },
       });
     }

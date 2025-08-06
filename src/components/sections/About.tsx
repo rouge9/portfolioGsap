@@ -34,16 +34,15 @@ Want to know more about me? click the link below`;
         y: "70vh",
         scale: 0.9,
         rotateZ: -10,
-        opacity: 0.6,
+        opacity: 0,
       },
       {
         y: 0,
         scale: 1,
         rotateZ: 0,
-        opacity: 1,
         scrollTrigger: {
           trigger: boxRef.current,
-          start: "-50% bottom",
+          start: "-80% bottom",
           end: "-20% 85%",
           scrub: true,
         },
@@ -58,7 +57,12 @@ Want to know more about me? click the link below`;
       clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
       duration: 2,
       ease: "power4.out",
-      scrollTrigger: { trigger: imageRef.current, scrub: true },
+      scrollTrigger: {
+        trigger: imageRef.current,
+        scrub: true,
+        // markers: true,
+        end: "bottom center",
+      },
     });
   }, []);
 
@@ -90,7 +94,8 @@ Want to know more about me? click the link below`;
             {/* <img src="/hazard.svg" alt="man" className="w-md" /> */}
           </div>
         </div>
-        <hr className="border-muted my-16" />
+
+        <hr className="border-muted my-10" />
 
         <div className="flex justify-between">
           <div className="text-2xl">
@@ -106,7 +111,7 @@ Want to know more about me? click the link below`;
             ref={imageRef}
             src="/frame.avif"
             alt="man"
-            className="w-md rounded-3xl"
+            className="w-sm rounded-3xl"
           />
         </div>
       </div>
