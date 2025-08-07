@@ -24,17 +24,19 @@ const Works = () => {
       ease: "power3.out",
     });
 
-    // gsap.from("#project", {
-    //   y: 100,
-    //   opacity: 0,
-    //   delay: 0.5,
-    //   duration: 1,
-    //   stagger: 0.3,
-    //   ease: "back.out",
-    //   scrollTrigger: {
-    //     trigger: "#project",
-    //   },
-    // });
+    gsap.from("#project", {
+      y: 60,
+      opacity: 0,
+      delay: 0.2,
+      duration: 1,
+      stagger: 0.3,
+      ease: "back.out",
+      scrollTrigger: {
+        trigger: "#project",
+        start: "bottom bottom",
+        scrub: true,
+      },
+    });
   }, []);
 
   const handleMouseEnter = (index: number) => {
@@ -45,17 +47,17 @@ const Works = () => {
     if (!el) return;
 
     gsap.killTweensOf(el);
-    // gsap.fromTo(
-    //   el,
-    //   {
-    //     clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
-    //   },
-    //   {
-    //     clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)",
-    //     duration: 0.15,
-    //     ease: "power2.out",
-    //   }
-    // );
+    gsap.fromTo(
+      el,
+      {
+        clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
+      },
+      {
+        clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)",
+        duration: 0.15,
+        ease: "power2.out",
+      }
+    );
 
     gsap.to(previewRef.current, {
       opacity: 100,
@@ -73,11 +75,11 @@ const Works = () => {
     if (!el) return;
 
     gsap.killTweensOf(el);
-    // gsap.to(el, {
-    //   clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
-    //   duration: 0.2,
-    //   ease: "power2.in",
-    // });
+    gsap.to(el, {
+      clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0 100%)",
+      duration: 0.2,
+      ease: "power2.in",
+    });
 
     gsap.to(previewRef.current, {
       opacity: 0,
@@ -96,8 +98,10 @@ const Works = () => {
   };
 
   return (
-    <div className="h-screen w-full py-24 px-12 space-y-16">
-      <h1 className="text-muted text-7xl font-semibold">Works</h1>
+    <div className="h-screen w-full py-24 space-y-12">
+      <h1 id="project" className="text-8xl px-12 font-semibold text-foreground">
+        Works
+      </h1>
       <div className="flex flex-col" onMouseMove={handleMouseMove}>
         {projects.map((project, index) => (
           <div
@@ -107,18 +111,24 @@ const Works = () => {
             onMouseEnter={() => handleMouseEnter(index)}
             onMouseLeave={() => handleMouseLeave(index)}
           >
-            <div className="flex justify-between px-10 text-black transition-all duration-500 md:group-hover:px-12 md:group-hover:text-muted-foreground">
-              <h2 className="lg:text32px] text-[26px] leading-none">
+            <div
+              ref={(el) => {
+                overlayRefs.current[index] = el;
+              }}
+              className="absolute inset-0 hidden md:block duration-200 bg-foreground -z-10 clip-path"
+            />
+            <div className="flex justify-between px-10 text-black transition-all duration-500 md:group-hover:px-12 md:group-hover:text-primary">
+              <h2 className="lg:text32px] text-3xl leading-none">
                 {project.name}
               </h2>
               <MoveUpRightIcon className="md:size-6 size-5" />
             </div>
             <div className="w-full h-0.5 bg-black/80" />
             <div className="flex px-10 text-xs leading-loose uppercase transtion-all duration-500 md:text-sm gap-x-5 md:group-hover:px-12">
-              {project.frameworks.map((framework: any) => (
+              {project.frameworks.map((framework) => (
                 <p
                   key={framework.id}
-                  className="text-black transition-colors duration-500 md:group-hover:text-muted-foreground"
+                  className="text-black text-lg transition-colors duration-500 md:group-hover:text-muted-foreground"
                 >
                   {framework.name}
                 </p>
