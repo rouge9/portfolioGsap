@@ -98,11 +98,14 @@ const Works = () => {
   };
 
   return (
-    <div className="h-screen w-full py-24 space-y-12">
+    <section id="works" className="h-screen py-24 space-y-12">
       <h1 id="project" className="text-8xl px-12 font-semibold text-foreground">
         Works
       </h1>
-      <div className="flex flex-col" onMouseMove={handleMouseMove}>
+      <div
+        className="flex flex-col justify-center"
+        onMouseMove={handleMouseMove}
+      >
         {projects.map((project, index) => (
           <div
             key={project.id}
@@ -165,7 +168,7 @@ const Works = () => {
           document.getElementById("preview-root") as HTMLElement
         )}
       </div>
-    </div>
+    </section>
   );
 };
 

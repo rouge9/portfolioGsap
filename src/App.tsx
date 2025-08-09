@@ -6,6 +6,8 @@ import { useGSAP } from "@gsap/react";
 import About from "./components/sections/About";
 import ServiceSummary from "./components/sections/ServiceSummary";
 import Works from "./components/sections/Works";
+import ContactSummary from "./components/sections/ContactSummary";
+import Experiance from "./components/sections/Experiance";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
@@ -16,6 +18,7 @@ function App() {
       effects: true,
     });
   });
+
   return (
     <main className="">
       <NavBar />
@@ -27,11 +30,13 @@ function App() {
           </div>
           <ServiceSummary />
           <Works />
-          <div
-            id="service"
-            className="flex items-center justify-center h-screen"
-          >
-            <h1 className="text-3xl font-bold underline">Hello world!</h1>
+          <Experiance />
+          {/* Wrap ContactSummary with ref */}
+          <ContactSummary />
+
+          {/* Sticky footer fixed at bottom, no animation */}
+          <div className="bottom-0 left-0 right-0  bg-blue-600 text-white flex items-center justify-center font-bold shadow-lg -z-10 h-screen">
+            I am a sticky footer that slides up!
           </div>
         </div>
       </div>

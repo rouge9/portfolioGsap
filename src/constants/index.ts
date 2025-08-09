@@ -101,3 +101,46 @@ export const projects = [
     ],
   },
 ];
+
+export const experianceData = [
+  {
+    field: "Product Design",
+    title: "Logitech Showcase",
+    description: "A showcase of Logitech products and services...",
+    image: "/assets/backgrounds/blanket.jpg",
+    bg: "",
+    textColor: "text-foreground",
+    textColorMuted: "text-muted",
+    year: "2025",
+  },
+  {
+    field: "Frontend Development",
+    title: "Technical Support",
+    description: "We provide technical support...",
+    image: "/assets/backgrounds/curtains.jpg",
+    bg: "#162455",
+    textColor: "text-foreground",
+    textColorMuted: "text-muted",
+    year: "2022",
+  },
+  {
+    field: "UI/UX Design",
+    title: "Product Innovation",
+    description: "Innovative solutions...",
+    image: "/assets/backgrounds/poster.jpg",
+    bg: "",
+    textColor: "text-foreground",
+    textColorMuted: "text-muted",
+    year: "2022",
+  },
+  {
+    field: "Backend Development",
+    title: "Design Systems",
+    description: "Comprehensive design playbooks lorem ipsum dolor sit amet...",
+    image: "/assets/backgrounds/map.jpg",
+    bg: "#162455",
+    textColor: "text-foreground",
+    textColorMuted: "text-muted",
+    year: "2021",
+  },
+];
