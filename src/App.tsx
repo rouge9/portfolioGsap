@@ -8,6 +8,8 @@ import ServiceSummary from "./components/sections/ServiceSummary";
 import Works from "./components/sections/Works";
 import ContactSummary from "./components/sections/ContactSummary";
 import Experiance from "./components/sections/Experiance";
+import Footer from "./components/sections/Footer";
+import Skills from "./components/sections/Skills";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
@@ -31,13 +33,9 @@ function App() {
           <ServiceSummary />
           <Works />
           <Experiance />
-          {/* Wrap ContactSummary with ref */}
+          <Skills />
           <ContactSummary />
-
-          {/* Sticky footer fixed at bottom, no animation */}
-          <div className="bottom-0 left-0 right-0  bg-blue-600 text-white flex items-center justify-center font-bold shadow-lg -z-10 h-screen">
-            I am a sticky footer that slides up!
-          </div>
+          <Footer />
         </div>
       </div>
     </main>

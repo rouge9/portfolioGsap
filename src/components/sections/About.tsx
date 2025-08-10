@@ -1,10 +1,7 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/all";
 import { useRef } from "react";
-import ScrollFloat from "../ui/ScrollFloat";
 import { AnimatedTextLines } from "../ui/AnimatedTextLines";
-import AnimatedHeaderSection from "../ui/AnimatedHeaderSection";
 
 const About = () => {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -90,8 +87,6 @@ Want to know more about me? click the link below`;
               text={"About"}
               className={"text-8xl font-semibold text-foreground"}
             />
-            {/* <h1 className="text-8xl font-semibold text-foreground">About </h1> */}
-            {/* <img src="/hazard.svg" alt="man" className="w-md" /> */}
           </div>
         </div>
 

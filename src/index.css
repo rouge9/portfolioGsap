@@ -139,3 +139,19 @@ body {
 @utility marquee-text-responsive {
   @apply text-[28px] sm:text-[36px] lg:text-[42px];
 }
+
+.heading-display {
+  @apply inline-flex font-medium uppercase whitespace-nowrap break-keep tracking-normal -mr-1.5;
+  font-family: var(
+    --font-secondary,
+    ui-serif,
+    Georgia,
+    Cambria,
+    "Times New Roman",
+    Times,
+    serif
+  );
+  color: #ffd600; /* --swatch--primary equivalent */
+  font-size: 55vh;
+  line-height: 0.8; /* --_typography---line-height--80 equivalent */
+}

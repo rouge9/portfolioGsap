@@ -144,3 +144,34 @@ export const experianceData = [
     year: "2021",
   },
 ];
+
+export const navLinks = ["hero", "about", "services", "work", "contact"];
+
+export const slugs = [
+  "typescript",
+  "javascript",
+  "dart",
+  "react",
+  "flutter",
+  "android",
+  "html5",
+  "css3",
+  "nodedotjs",
+  "express",
+  "nextdotjs",
+  "prisma",
+  "amazonaws",
+  "postgresql",
+  "firebase",
+  "nginx",
+  "vercel",
+  "jest",
+  "cypress",
+  "docker",
+  "git",
+  "jira",
+  "github",
+  "gitlab",
+  "visualstudiocode",
+  "figma",
+];
