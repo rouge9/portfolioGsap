@@ -98,7 +98,7 @@ const Works = () => {
   };
 
   return (
-    <section id="works" className="h-screen py-24 space-y-12">
+    <section id="work" className="h-screen py-24 space-y-12">
       <h1 id="project" className="text-8xl px-12 font-semibold text-foreground">
         Works
       </h1>
@@ -120,23 +120,28 @@ const Works = () => {
               }}
               className="absolute inset-0 hidden md:block duration-200 bg-foreground -z-10 clip-path"
             />
-            <div className="flex justify-between px-10 text-black transition-all duration-500 md:group-hover:px-12 md:group-hover:text-primary">
-              <h2 className="lg:text32px] text-3xl leading-none">
-                {project.name}
-              </h2>
-              <MoveUpRightIcon className="md:size-6 size-5" />
-            </div>
+            <a href={project?.href} target="_blank" rel="noopener noreferrer">
+              <div className="flex justify-between px-10 text-black transition-all duration-500 md:group-hover:px-12 md:group-hover:text-primary">
+                <h2 className="lg:text32px] text-3xl leading-none">
+                  {project.name}
+                </h2>
+                <MoveUpRightIcon className="md:size-6 size-5" />
+              </div>
+            </a>
+
             <div className="w-full h-0.5 bg-black/80" />
-            <div className="flex px-10 text-xs leading-loose uppercase transtion-all duration-500 md:text-sm gap-x-5 md:group-hover:px-12">
-              {project.frameworks.map((framework) => (
-                <p
-                  key={framework.id}
-                  className="text-black text-lg transition-colors duration-500 md:group-hover:text-muted-foreground"
-                >
-                  {framework.name}
-                </p>
-              ))}
-            </div>
+            <a href={project?.href} target="_blank" rel="noopener noreferrer">
+              <div className="flex px-10 text-xs leading-loose uppercase transtion-all duration-500 md:text-sm gap-x-5 md:group-hover:px-12">
+                {project.frameworks.map((framework) => (
+                  <p
+                    key={framework.id}
+                    className="text-black text-lg transition-colors duration-500 md:group-hover:text-muted-foreground"
+                  >
+                    {framework.name}
+                  </p>
+                ))}
+              </div>
+            </a>
             {/* mobile preview image */}
             {/* <div className="flex items-center justify-center px-10 md:hidden h-[400px]">
               <img

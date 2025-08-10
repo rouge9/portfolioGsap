@@ -1,21 +1,25 @@
 export const socials = [
-  { name: "Instagram", href: "https://www.instagram.com/ali.sanatidev/reels/" },
+  { name: "Github", href: "https://github.com/rouge9" },
   {
-    name: "Youtube",
-    href: "https://www.youtube.com/channel/UCZhtUWTtk3bGJiMPN9T4HWA",
+    name: "GitLab",
+    href: "https://gitlab.com/robelged1992",
   },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/ali-sanati/" },
-  { name: "GitHub", href: "https://github.com/Ali-Sanati" },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/robel-gedamu/",
+  },
 ];
+
+export const email = "robelged1992@gmail.com";
 
 export const projects = [
   {
     id: 1,
-    name: "Mobile Accessories E-commerce",
+    name: "InoGen Demo",
     description:
-      "An online store specializing in phone accessories including cases, chargers, cables, and power banks with MagSafe compatibility.",
-    href: "",
-    image: "/assets/projects/mobile-accessories-store.jpg",
+      "InnoGen is a modern, fast and ai powered image manipulation and generation tool. It is a perfect tool for designers, developers and anyone who needs to a quick image resoultion restoration or image generation fill with ai.",
+    href: "https://innogen-ql64.onrender.com/",
+    image: "/assets/projects/InnoGen.png",
     bgImage: "/assets/backgrounds/back.png",
     frameworks: [
       { id: 1, name: "React" },
@@ -27,77 +31,74 @@ export const projects = [
   },
   {
     id: 2,
-    name: "Plant Shop E-commerce",
+    name: "Expanse demo",
     description:
-      "An online store specializing in rare and decorative plants with a clean, user-friendly interface.",
-    href: "",
-    image: "/assets/projects/plant-shop.jpg",
+      "The app offers a range of features designed to simplify budgeting, track spending, and achieve financial goals. With fully customizable categories, real-time budget monitoring,and insightful reports.An online store specializing in rare and decorative plants with a clean, user-friendly interface.",
+    href: "https://expanselp.netlify.app/",
+    image: "/assets/projects/expanse.jpg",
     bgImage: "/assets/backgrounds/curtains.jpg",
     frameworks: [
-      { id: 1, name: "React" },
-      { id: 2, name: "Next.js" },
-      { id: 3, name: "Stripe API" },
-      { id: 4, name: "Tailwind CSS" },
-    ],
-  },
-  {
-    id: 3,
-    name: "Apple Tech Marketplace",
-    description:
-      "An e-commerce platform for Apple products and accessories with deals and category filtering.",
-    href: "",
-    image: "/assets/projects/apple-tech-store.jpg",
-    bgImage: "/assets/backgrounds/map.jpg",
-    frameworks: [
-      { id: 1, name: "Blazor" },
-      { id: 2, name: "ASP.NET Core" },
-      { id: 3, name: "SQL Server" },
-      { id: 4, name: "Bootstrap" },
-    ],
-  },
-  {
-    id: 4,
-    name: "Electronics & Gadgets Store",
-    description:
-      "A multi-category online shop featuring electronics, home appliances, and gaming gear with special offers.",
-    href: "",
-    image: "/assets/projects/electronics-store.jpg",
-    bgImage: "/assets/backgrounds/poster.jpg",
-    frameworks: [
-      { id: 1, name: "Vue.js" },
-      { id: 2, name: "Laravel" },
-      { id: 3, name: "MySQL" },
-      { id: 4, name: "SCSS" },
-    ],
-  },
-  {
-    id: 5,
-    name: "Home Decor Marketplace",
-    description:
-      "A curated collection of designer home decor items, including furniture and artisan vases.",
-    href: "",
-    image: "/assets/projects/home-decor-store.jpg",
-    bgImage: "/assets/backgrounds/table.jpg",
-    frameworks: [
-      { id: 1, name: "Angular" },
-      { id: 2, name: "Firebase" },
-      { id: 3, name: "GraphQL" },
+      { id: 1, name: "Flutter" },
+      { id: 2, name: "Dart" },
+      { id: 3, name: "Firebase" },
       { id: 4, name: "Material UI" },
     ],
   },
   {
-    id: 6,
-    name: "Digital Game Store",
+    id: 3,
+    name: "SocioBlog demo",
     description:
-      "A gaming platform featuring discounted titles, top sellers, and genre-based browsing.",
-    href: "",
-    image: "/assets/projects/game-store.jpg",
-    bgImage: "/assets/backgrounds/curtains.jpg",
+      " A social media app built using a MERN stack. It has a user authentication system, a post feed,a profile page and supports Dark and Light mode.",
+    href: "https://social-blog-alpha.vercel.app/",
+    image: "/assets/projects/SocioBLog.png",
+    bgImage: "/assets/backgrounds/map.jpg",
     frameworks: [
-      { id: 1, name: "Svelte" },
+      { id: 1, name: "React" },
       { id: 2, name: "Node.js" },
       { id: 3, name: "MongoDB" },
-      { id: 4, name: "Chakra UI" },
+      { id: 4, name: "Material UI" },
+    ],
+  },
+  {
+    id: 4,
+    name: "Star Painting demo",
+    description:
+      " A landing Page for a painting company built with React and Tailwind CSS. It has a contact form, Map functionality and gallery section.",
+    href: "https://glittery-tanuki-f0c137.netlify.app/",
+    image: "/assets/projects/StarPainting.png",
+    bgImage: "/assets/backgrounds/poster.jpg",
+    frameworks: [
+      { id: 1, name: "React" },
+      { id: 2, name: "Node.js" },
+      { id: 3, name: "Tailwind CSS" },
+      { id: 4, name: "Framer-motion" },
+    ],
+  },
+  {
+    id: 5,
+    name: "Green Bank demo",
+    description: " landing Page for a Green Bank built with React and Tailwind",
+    href: "https://greenbanklp.netlify.app/",
+    image: "/assets/projects/greenBank.jpg",
+    bgImage: "/assets/backgrounds/table.jpg",
+    frameworks: [
+      { id: 1, name: "React" },
+      { id: 2, name: "Node.js" },
+      { id: 3, name: "Tailwind CSS" },
+    ],
+  },
+  {
+    id: 6,
+    name: "Link Summarizer demo",
+    description: "Summarize Articles With OpenAi GPT-4 Model",
+    href: "https://linksummarizer.netlify.app/",
+    image: "/assets/projects/Link-summarizer-link.png",
+    bgImage: "/assets/backgrounds/curtains.jpg",
+    frameworks: [
+      { id: 1, name: "React" },
+      { id: 2, name: "Node.js" },
+      { id: 3, name: "MongoDB" },
+      { id: 4, name: "OpenAI" },
     ],
   },
 ];
@@ -145,7 +146,15 @@ export const experianceData = [
   },
 ];
 
-export const navLinks = ["hero", "about", "services", "work", "contact"];
+export const navLinks = [
+  "hero",
+  "about",
+  "services",
+  "work",
+  "experience",
+  "skills",
+  "contact",
+];
 
 export const slugs = [
   "typescript",
@@ -175,3 +184,12 @@ export const slugs = [
   "visualstudiocode",
   "figma",
 ];
+
+export const text = `HI! I’m Robel,
+a multidisciplinary Developer
+with years of experience
+in the tech industry.`;
+
+export const aboutText = `With a strong background in design and development, I
+collaborate remotely with cross-functional teams to craft
+compelling experiences that drive meaningful engagement.`;

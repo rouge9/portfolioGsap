@@ -2,20 +2,12 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
 import { AnimatedTextLines } from "../ui/AnimatedTextLines";
+import { aboutText, text } from "@/constants";
 
 const About = () => {
   const boxRef = useRef<HTMLDivElement>(null);
   const textContainerRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
-
-  const text = `Hello! I’m Dumeme,
-a multidisciplinary digital designer
-with ten years of experience
-in the creative industry.`;
-  const aboutText = `With a strong background in design and development, I
-collaborate remotely with cross-functional teams to craft
-compelling experiences that drive meaningful engagement.
-Want to know more about me? click the link below`;
 
   useGSAP(() => {
     if (!boxRef.current) return;

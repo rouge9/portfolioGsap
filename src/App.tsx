@@ -10,10 +10,17 @@ import ContactSummary from "./components/sections/ContactSummary";
 import Experiance from "./components/sections/Experiance";
 import Footer from "./components/sections/Footer";
 import Skills from "./components/sections/Skills";
+import { useState } from "react";
+import Loader from "./components/ui/Loader";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+
+  const handleLoadingComplete = () => {
+    setIsLoading(false);
+  };
   useGSAP(() => {
     ScrollSmoother.create({
       smooth: 2,
@@ -23,7 +30,8 @@ function App() {
 
   return (
     <main className="">
-      <NavBar />
+      {isLoading && <Loader onLoadingComplete={handleLoadingComplete} />}
+      {!isLoading && <NavBar />}
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <div className="bg-foreground">

@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import { InteractiveHoverButton } from "../ui/interactive-hover-button";
 import { Link } from "react-scroll";
 import ScrambledText from "../ui/ScrambledText";
-import { navLinks, socials } from "@/constants";
+import { email, navLinks, socials } from "@/constants";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -51,7 +51,13 @@ export default function Footer() {
 
           <div className="absolute inset-0 flex items-center justify-center">
             <InteractiveHoverButton className="border-2 border-primary px-10 py-4 text-2xl text-primary">
-              Email Me
+              <a
+                href={`mailto:${email}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Email Me
+              </a>
             </InteractiveHoverButton>
           </div>
         </div>

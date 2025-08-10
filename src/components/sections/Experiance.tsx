@@ -4,7 +4,7 @@ import ExperianceCards from "../ui/ExperainceCards";
 const Experiance = () => {
   const sectionRef = useRef<HTMLElement>(null);
   return (
-    <section id="experiance" className="change-color">
+    <section id="experience" className="">
       <h1 className="text-8xl px-12 font-semibold text-foreground">
         Experiance
       </h1>

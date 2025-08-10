@@ -6,7 +6,10 @@ const Skills = () => {
     (slug) => `https://cdn.simpleicons.org/${slug}/${slug}`
   );
   return (
-    <div className="flex items-center h-full p-12 border-2 border-black m-24 rounded-2xl ">
+    <div
+      id="skills"
+      className="flex items-center h-full p-12 border-2 border-black m-24 rounded-2xl "
+    >
       <div className="w-1/2 space-y-4">
         <h1 className="text-8xl font-semibold text-foreground">Skills</h1>
         <p className="text-lg font-semibold text-foreground">

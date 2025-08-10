@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { Link } from "react-scroll";
-import { socials } from "@/constants";
+import { email, navLinks, socials } from "@/constants";
 import ScrambledText from "../ui/ScrambledText";
 
 const NavBar = () => {
@@ -101,32 +101,30 @@ const NavBar = () => {
     <>
       <nav
         ref={navRef}
-        className="fixed z-50 flex flex-col justify-between w-full h-full px-10 uppercase bg-primary text-foreground/80 py-28 gap-y-10 md:w-1/2 md:left-1/2"
+        className="fixed z-50 flex flex-col justify-between w-full h-full px-10 uppercase bg-primary text-foreground/80 py-16 gap-y-10 md:w-1/2 md:left-1/2"
       >
         <div className="flex flex-col text-5xl gap-y-2 md:text-6xl lg:text-8xl">
-          {["hero", "about", "services", "work", "contact"].map(
-            (section, index) => (
-              <div key={index} ref={(el) => (linksRef.current[index] = el)}>
-                <Link
-                  className="transition-all duration-300 cursor-pointer hover:text-foreground/80"
-                  to={`${section}`}
-                  smooth
-                  offset={0}
-                  duration={2000}
+          {navLinks.map((section, index) => (
+            <div key={index} ref={(el) => (linksRef.current[index] = el)}>
+              <Link
+                className="transition-all duration-300 cursor-pointer hover:text-foreground/80"
+                to={`${section}`}
+                smooth
+                offset={0}
+                duration={2000}
+              >
+                <ScrambledText
+                  className="scrambled-text-demo text-foreground"
+                  radius={100}
+                  duration={1.2}
+                  speed={0.5}
+                  scrambleChars={".:"}
                 >
-                  <ScrambledText
-                    className="scrambled-text-demo text-foreground"
-                    radius={100}
-                    duration={1.2}
-                    speed={0.5}
-                    scrambleChars={".:"}
-                  >
-                    {section}
-                  </ScrambledText>
-                </Link>
-              </div>
-            )
-          )}
+                  {section}
+                </ScrambledText>
+              </Link>
+            </div>
+          ))}
         </div>
         <div
           ref={contactRef}
@@ -135,7 +133,7 @@ const NavBar = () => {
           <div className="font-light">
             <p className="tracking-wider text-foreground/50">E-mail</p>
             <p className="text-xl tracking-widest lowercase text-pretty">
-              JohnDoe@gmail.com
+              {email}
             </p>
           </div>
           <div className="font-light">
@@ -145,6 +143,8 @@ const NavBar = () => {
                 <a
                   key={index}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-sm leading-loose tracking-widest uppercase hover:text-foreground transition-colors duration-300"
                 >
                   {"{ "}
