@@ -30,8 +30,8 @@ function App() {
 
   return (
     <main className="">
-      {/* {isLoading && <Loader onLoadingComplete={handleLoadingComplete} />} */}
-      {/* {!isLoading && <NavBar />} */}
+      {isLoading && <Loader onLoadingComplete={handleLoadingComplete} />}
+      {!isLoading && <NavBar />}
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <div className="bg-foreground">
