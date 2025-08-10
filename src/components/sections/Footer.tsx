@@ -102,18 +102,17 @@ export default function Footer() {
           <p className="tracking-wider text-foreground/50">Social Media</p>
           <div className="flex flex-wrap md:flex-row gap-x-2">
             {socials.map((social, index) => (
-              <Link
+              <a
                 key={index}
-                to={`${social.href}`}
-                smooth
-                offset={0}
-                duration={2000}
-                className="text-lg cursor-pointer leading-loose tracking-widest text-primary uppercase hover:text-primary/80 transition-colors duration-300"
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-lg leading-loose text-primary tracking-widest uppercase hover:text-primary/80 transition-colors duration-300"
               >
                 {"{ "}
                 {social.name}
                 {" }"}
-              </Link>
+              </a>
             ))}
           </div>
         </div>
