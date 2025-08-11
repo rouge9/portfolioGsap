@@ -5,10 +5,10 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/all";
 import { experianceData } from "@/constants";
 
-// type ExperianceCardsProps = {
-//   sectionRef: React.RefObject<HTMLElement>;
-// };
-export default function ExperainceCards() {
+type ExperianceCardsProps = {
+  sectionRef: React.RefObject<HTMLElement>;
+};
+export default function ExperainceCards({ sectionRef }: ExperianceCardsProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const imageRefs = useRef<HTMLDivElement[]>([]);
   const textRefs = useRef<HTMLDivElement[]>([]);
@@ -33,7 +33,7 @@ export default function ExperainceCards() {
       },
     });
 
-    experianceData.forEach((i) => {
+    experianceData.forEach((slide, i) => {
       gsap.set(imageRefs.current[i], {
         clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)",
         opacity: 0,
@@ -117,7 +117,6 @@ export default function ExperainceCards() {
       ref={containerRef}
       className="grid grid-cols-1 lg:grid-cols-2 gap-6 min-h-[600px] 3xl:min-h-[700px] p-6 rounded-2xl border-2 border-gray-600 overflow-hidden"
     >
-      {/* LEFT COLUMN: STACKED TEXT */}
       <div className="relative h-full flex items-center justify-center">
         {experianceData.map((item, index) => (
           <div
@@ -160,7 +159,6 @@ export default function ExperainceCards() {
         ))}
       </div>
 
-      {/* RIGHT COLUMN: STACKED IMAGES */}
       <div className="relative h-full rounded-2xl overflow-hidden">
         {experianceData.map((item, index) => (
           <div

@@ -55,7 +55,7 @@ const ContactSummary = () => {
             reverse={true}
             className="text-foreground bg-transparent border-y-2"
             iconClassName="stroke-gold stroke-2 text-primary"
-            icon="material-symbols-light:square"
+            // icon="material-symbols-light:square"
           />
         </section>
       ) : (
@@ -78,7 +78,7 @@ const ContactSummary = () => {
             reverse={true}
             className="text-foreground bg-transparent border-y-2"
             iconClassName="stroke-gold stroke-2 text-primary"
-            icon="material-symbols-light:square"
+            // icon="material-symbols-light:square"
           />
         </section>
       )}
