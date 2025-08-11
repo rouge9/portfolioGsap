@@ -39,7 +39,7 @@ const ServiceSummary = () => {
   return (
     <section
       id="services"
-      className="mt-20 overflow-hidden font-light leading-snug text-center mb-28 contact-text-responsive"
+      className="mt-4 md:mt-20 overflow-hidden font-light leading-snug text-center mb-28 contact-text-responsive"
     >
       <div id="title-service-1">
         <p>Architucture</p>

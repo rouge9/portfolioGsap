@@ -3,11 +3,14 @@ import gsap from "gsap";
 import { useRef } from "react";
 import { AnimatedTextLines } from "../ui/AnimatedTextLines";
 import { aboutText, text } from "@/constants";
+import { useMediaQuery } from "react-responsive";
 
 const About = () => {
   const boxRef = useRef<HTMLDivElement>(null);
-  const textContainerRef = useRef<HTMLDivElement>(null);
-  const imageRef = useRef<HTMLDivElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
+  const isTablet = useMediaQuery({
+    query: "(max-width: 1024px)",
+  });
 
   useGSAP(() => {
     if (!boxRef.current) return;
@@ -56,53 +59,134 @@ const About = () => {
   }, []);
 
   return (
-    <div
-      id="about"
-      ref={boxRef}
-      className="bg-background w-full p-16 rounded-t-[6rem]"
-    >
-      <div className="w-full rounded-4xl border-2 border-muted p-24">
-        {/* <div className="h-screen"></div> */}
+    <>
+      {!isTablet ? (
+        <div
+          id="about"
+          ref={boxRef}
+          className="bg-background w-full p-16 rounded-t-[6rem]"
+        >
+          <div className="w-full rounded-4xl border-2 border-muted p-24">
+            {/* <div className="h-screen"></div> */}
 
-        <div className="flex justify-between">
-          <div className="w-1/2">
-            {text?.split("\n").map((line, index) => (
-              <AnimatedTextLines
-                key={index}
-                text={line}
-                className={"text-5xl value-text-responsive"}
+            <div className="flex justify-between">
+              <div className="w-1/2">
+                {text?.split("\n").map((line, index) => (
+                  <AnimatedTextLines
+                    key={index}
+                    text={line}
+                    className={
+                      "text-xl md:text:2xl lg:text-4xl 3xl:text-5xl text-foreground"
+                    }
+                  />
+                ))}
+              </div>
+              <div className="flex flex-col justify-between items-end">
+                <AnimatedTextLines
+                  text={"About"}
+                  className={
+                    "text-xl md:text:4xl lg:text-7xl 3xl:text-8xl font-semibold text-foreground"
+                  }
+                />
+              </div>
+            </div>
+
+            <hr className="border-muted my-10" />
+
+            <div className="flex justify-between">
+              <div className="text-2xl">
+                {aboutText?.split("\n").map((line, index) => (
+                  <AnimatedTextLines
+                    key={index}
+                    text={line}
+                    className={
+                      "text-lg md:text-xl lg:text-2xl 3xl:text-3xl text-foreground"
+                    }
+                  />
+                ))}
+              </div>
+              <img
+                ref={imageRef}
+                src="/photo.jpg"
+                alt="man"
+                className="w-xs 3xl:w-sm h-xs rounded-3xl"
               />
-            ))}
-          </div>
-          <div className="flex flex-col justify-between items-end">
-            <AnimatedTextLines
-              text={"About"}
-              className={"text-8xl font-semibold text-foreground"}
-            />
+            </div>
           </div>
         </div>
+      ) : (
+        <div
+          id="about"
+          className="bg-background w-full p-4 mt-4 rounded-t-[2rem]"
+        >
+          <div className="w-full rounded-4xl border-2 border-muted p-4 md:p-24">
+            {/* <div className="h-screen"></div> */}
 
-        <hr className="border-muted my-10" />
+            <div className="flex justify-between">
+              <div className="w-1/2">
+                {text?.split("\n").map((line, index) => (
+                  // <AnimatedTextLines
+                  //   key={index}
+                  //   text={line}
+                  //   className={
+                  //     "text-sm md:text:2xl lg:text-4xl 3xl:text-5xl text-foreground"
+                  //   }
+                  // />
+                  <p
+                    key={index}
+                    className={
+                      "text-sm md:text:2xl lg:text-4xl 3xl:text-5xl text-foreground"
+                    }
+                  >
+                    {line}
+                  </p>
+                ))}
+              </div>
+              <div className="flex flex-col justify-between items-end">
+                {/* <AnimatedTextLines
+                  text={"About"}
+                  className={
+                    "text-xl md:text:4xl lg:text-7xl 3xl:text-8xl font-semibold text-foreground"
+                  }
+                /> */}
+                <p className="text-xl md:text:4xl lg:text-7xl 3xl:text-8xl font-semibold text-foreground">
+                  About
+                </p>
+              </div>
+            </div>
 
-        <div className="flex justify-between">
-          <div className="text-2xl">
-            {aboutText?.split("\n").map((line, index) => (
-              <AnimatedTextLines
-                key={index}
-                text={line}
-                className={"value-text-responsive"}
-              />
-            ))}
+            <hr className="border-muted my-1 md:my-10" />
+
+            <div className="flex justify-between">
+              <div className="text-2xl">
+                {aboutText?.split("\n").map((line, index) => (
+                  // <AnimatedTextLines
+                  //   key={index}
+                  //   text={line}
+                  //   className={
+                  //     "text-sm md:text-xl lg:text-2xl 3xl:text-3xl text-foreground"
+                  //   }
+                  // />
+                  <p
+                    key={index}
+                    className={
+                      "text-sm md:text-xl lg:text-2xl 3xl:text-3xl text-foreground"
+                    }
+                  >
+                    {line}
+                  </p>
+                ))}
+              </div>
+              {/* <img
+                src="/frame.avif"
+                alt="man"
+                className="w-xs 3xl:w-sm rounded-3xl"
+              /> */}
+            </div>
           </div>
-          <img
-            ref={imageRef}
-            src="/frame.avif"
-            alt="man"
-            className="w-sm rounded-3xl"
-          />
         </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 };
 

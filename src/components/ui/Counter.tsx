@@ -38,7 +38,7 @@ const Counter = forwardRef<HTMLHeadingElement>((_, ref) => {
     <div ref={containerRef}>
       <h1
         ref={ref}
-        className="fixed inset-0 flex items-center justify-center z-12 text-foreground px-2 py-1 text-[20vw] sm:text-[15vw] md:text-[12vw] font-bold select-none"
+        className="fixed inset-0 flex items-center justify-center z-50 text-foreground px-2 py-1 text-[20vw] sm:text-[15vw] md:text-[12vw] font-bold select-none"
         aria-live="polite"
         aria-label={`Loading progress: ${count} percent`}
       >

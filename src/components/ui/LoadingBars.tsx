@@ -5,7 +5,7 @@ const LoadingBars = () => {
       {Array.from({ length: 10 }, (_, index) => (
         <div
           key={index}
-          className="loading-bar w-[10vw] h-[105vh] bg-primary"
+          className="loading-bar w-full h-full  md:w-[6vw] md:h-[100vh] lg:w-[10vw] lg:h-[105vh] bg-primary"
           style={{ "--bar-index": index } as React.CSSProperties}
         />
       ))}

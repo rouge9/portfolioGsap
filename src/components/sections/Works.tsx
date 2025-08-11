@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { MoveUpRightIcon } from "lucide-react";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useMediaQuery } from "react-responsive";
 
 const Works = () => {
   const previewRef = useRef<HTMLDivElement>(null);
@@ -13,6 +14,7 @@ const Works = () => {
   const mouse = useRef({ x: 0, y: 0 });
   const moveX = useRef<(value: number) => void>(() => {});
   const moveY = useRef<(value: number) => void>(() => {});
+  const isMobile = useMediaQuery({ query: "(max-width: 640px)" });
 
   useGSAP(() => {
     moveX.current = gsap.quickTo(previewRef.current, "x", {
@@ -98,82 +100,155 @@ const Works = () => {
   };
 
   return (
-    <section id="work" className="h-screen py-24 space-y-12">
-      <h1 id="project" className="text-8xl px-12 font-semibold text-foreground">
-        Works
-      </h1>
-      <div
-        className="flex flex-col justify-center"
-        onMouseMove={handleMouseMove}
-      >
-        {projects.map((project, index) => (
-          <div
-            key={project.id}
+    <>
+      {!isMobile ? (
+        <section id="work" className="h-screen py-24 space-y-12">
+          <h1
             id="project"
-            className="flex flex-col gap-1 py-5 cursor-pointer group md:gap-0"
-            onMouseEnter={() => handleMouseEnter(index)}
-            onMouseLeave={() => handleMouseLeave(index)}
+            className="text-xl md:text-4xl lg:text-7xl  3xl:text-8xl px-12 font-semibold text-foreground"
           >
-            <div
-              ref={(el) => {
-                overlayRefs.current[index] = el;
-              }}
-              className="absolute inset-0 hidden md:block duration-200 bg-foreground -z-10 clip-path"
-            />
-            <a href={project?.href} target="_blank" rel="noopener noreferrer">
-              <div className="flex justify-between px-10 text-black transition-all duration-500 md:group-hover:px-12 md:group-hover:text-primary">
-                <h2 className="lg:text32px] text-3xl leading-none">
-                  {project.name}
-                </h2>
-                <MoveUpRightIcon className="md:size-6 size-5" />
-              </div>
-            </a>
-
-            <div className="w-full h-0.5 bg-black/80" />
-            <a href={project?.href} target="_blank" rel="noopener noreferrer">
-              <div className="flex px-10 text-xs leading-loose uppercase transtion-all duration-500 md:text-sm gap-x-5 md:group-hover:px-12">
-                {project.frameworks.map((framework) => (
-                  <p
-                    key={framework.id}
-                    className="text-black text-lg transition-colors duration-500 md:group-hover:text-muted-foreground"
-                  >
-                    {framework.name}
-                  </p>
-                ))}
-              </div>
-            </a>
-            {/* mobile preview image */}
-            {/* <div className="flex items-center justify-center px-10 md:hidden h-[400px]">
-              <img
-                src={project.bgImage}
-                alt={`${project.name}-bg-image`}
-                className="object-cover w-full h-full rounded-md brightness-50"
-              />
-              <img
-                src={project.image}
-                alt={`${project.name}-image`}
-                className="bg-center px-14 rounded-xl"
-              />
-            </div> */}
-          </div>
-        ))}
-        {createPortal(
+            Works
+          </h1>
           <div
-            ref={previewRef}
-            className="fixed -top-2/6 left-0 z-50 overflow-hidden  rounded-3xl pointer-events-none w-[960px] hidden md:block opacity-100"
+            className="flex flex-col justify-center"
+            onMouseMove={handleMouseMove}
           >
-            {currentIndex !== null && (
-              <img
-                src={projects[currentIndex].image}
-                alt="preview"
-                className="object-cover w-full h-full"
-              />
+            {projects.map((project, index) => (
+              <div
+                key={project.id}
+                id="project"
+                className="flex flex-col gap-1 py-5 cursor-pointer group md:gap-0"
+                onMouseEnter={() => handleMouseEnter(index)}
+                onMouseLeave={() => handleMouseLeave(index)}
+              >
+                <div
+                  ref={(el) => {
+                    overlayRefs.current[index] = el;
+                  }}
+                  className="absolute inset-0 hidden md:block duration-200 bg-foreground -z-10 clip-path"
+                />
+                <a
+                  href={project?.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className="flex justify-between px-10 text-black transition-all duration-500 md:group-hover:px-12 md:group-hover:text-primary">
+                    <h2 className="text-lg md:text-xl lg:text-2xl 3xl:text-3xl leading-none">
+                      {project.name}
+                    </h2>
+                    <MoveUpRightIcon className="md:size-6 size-5" />
+                  </div>
+                </a>
+
+                <div className="w-full h-0.5 bg-black/80" />
+                <a
+                  href={project?.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className="flex px-10 text-xs leading-loose uppercase transtion-all duration-500 md:text-sm gap-x-5 md:group-hover:px-12">
+                    {project.frameworks.map((framework) => (
+                      <p
+                        key={framework.id}
+                        className="text-black text-lg transition-colors duration-500 md:group-hover:text-muted-foreground"
+                      >
+                        {framework.name}
+                      </p>
+                    ))}
+                  </div>
+                </a>
+                <div className="flex items-center justify-center px-10 md:hidden h-[400px]">
+                  <img
+                    src={project.image}
+                    alt={`${project.name}-bg-image`}
+                    className="object-cover w-full h-full rounded-md brightness-50"
+                  />
+                  <img
+                    src={project.image}
+                    alt={`${project.name}-image`}
+                    className="bg-center px-14 rounded-xl"
+                  />
+                </div>
+              </div>
+            ))}
+            {createPortal(
+              <div
+                ref={previewRef}
+                className="fixed -top-2/6 left-0 z-50 overflow-hidden  rounded-3xl pointer-events-none 3xl:w-[960px] 3xl:h-[540px] lg:w-[720px] 2xl:h-[405px] hidden md:block opacity-100"
+              >
+                {currentIndex !== null && (
+                  <img
+                    src={projects[currentIndex].image}
+                    alt="preview"
+                    className="object-cover w-full h-full"
+                  />
+                )}
+              </div>,
+              document.getElementById("preview-root") as HTMLElement
             )}
-          </div>,
-          document.getElementById("preview-root") as HTMLElement
-        )}
-      </div>
-    </section>
+          </div>
+        </section>
+      ) : (
+        <section className="h-full w-full overflow-x-hidden">
+          <h1 className="text-xl md:text-4xl lg:text-7xl  3xl:text-8xl px-12 font-semibold text-foreground">
+            Works
+          </h1>
+          <div className="flex flex-col justify-center">
+            {projects.map((project, index) => (
+              <div
+                key={project.id}
+                className="flex flex-col gap-1 py-5 cursor-pointer group md:gap-0"
+                onMouseEnter={() => handleMouseEnter(index)}
+                onMouseLeave={() => handleMouseLeave(index)}
+              >
+                <a
+                  href={project?.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className="flex justify-between px-10 text-foreground transition-all duration-500 md:group-hover:px-12 md:group-hover:text-primary">
+                    <h2 className="text-lg md:text-xl lg:text-2xl 3xl:text-3xl leading-none">
+                      {project.name}
+                    </h2>
+                    <MoveUpRightIcon className="md:size-6 size-5" />
+                  </div>
+                </a>
+
+                <div className="w-full h-0.5 bg-foreground/80" />
+                <a
+                  href={project?.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div className="flex px-10 text-xs leading-loose uppercase transtion-all duration-500 md:text-sm gap-x-5 md:group-hover:px-12">
+                    {project.frameworks.map((framework) => (
+                      <p
+                        key={framework.id}
+                        className="text-black text-lg transition-colors duration-500 md:group-hover:text-muted-foreground"
+                      >
+                        {framework.name}
+                      </p>
+                    ))}
+                  </div>
+                </a>
+                <div className="flex items-center justify-center  md:hidden">
+                  <img
+                    src={project.image}
+                    alt={`${project.name}-bg-image`}
+                    className="object-cover w-full h-full rounded-md brightness-50"
+                  />
+                  <img
+                    src={project.image}
+                    alt={`${project.name}-image`}
+                    className="bg-center px-14 rounded-xl"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+    </>
   );
 };
 

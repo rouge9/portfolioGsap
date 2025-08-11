@@ -1,12 +1,11 @@
 import gsap from "gsap";
 import { Observer } from "gsap/all";
-import { Icon, Square, Star } from "lucide-react";
+import { Square } from "lucide-react";
 import { useEffect, useRef } from "react";
 gsap.registerPlugin(Observer);
 const Marquee = ({
   items,
   className = "text-primary bg-foreground",
-  icon = "mdi:star-four-points",
   iconClassName = "",
   reverse = false,
 }) => {

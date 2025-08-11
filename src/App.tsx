@@ -12,6 +12,7 @@ import Footer from "./components/sections/Footer";
 import Skills from "./components/sections/Skills";
 import { useState } from "react";
 import Loader from "./components/ui/Loader";
+import { useMediaQuery } from "react-responsive";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
@@ -28,9 +29,19 @@ function App() {
     });
   });
 
+  const isTablet = useMediaQuery({
+    query: "(max-width: 1024px)",
+  });
+
+  const isMobile = useMediaQuery({
+    query: "(max-width: 640px)",
+  });
+
   return (
     <main className="">
-      {isLoading && <Loader onLoadingComplete={handleLoadingComplete} />}
+      {!isTablet && isLoading && (
+        <Loader onLoadingComplete={handleLoadingComplete} />
+      )}
       {!isLoading && <NavBar />}
       <div id="smooth-wrapper">
         <div id="smooth-content">
@@ -38,7 +49,7 @@ function App() {
             <Hero />
             <About />
           </div>
-          <ServiceSummary />
+          {!isMobile && <ServiceSummary />}
           <Works />
           <Experiance />
           <Skills />
