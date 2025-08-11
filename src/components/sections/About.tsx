@@ -4,6 +4,8 @@ import { useRef } from "react";
 import { AnimatedTextLines } from "../ui/AnimatedTextLines";
 import { aboutText, text } from "@/constants";
 import { useMediaQuery } from "react-responsive";
+import { InteractiveHoverButton } from "../ui/interactive-hover-button";
+import { Link } from "react-scroll";
 
 const About = () => {
   const boxRef = useRef<HTMLDivElement>(null);
@@ -67,8 +69,6 @@ const About = () => {
           className="bg-background w-full p-16 rounded-t-[6rem]"
         >
           <div className="w-full rounded-4xl border-2 border-muted p-24">
-            {/* <div className="h-screen"></div> */}
-
             <div className="flex justify-between">
               <div className="w-1/2">
                 {text?.split("\n").map((line, index) => (
@@ -94,16 +94,23 @@ const About = () => {
             <hr className="border-muted my-10" />
 
             <div className="flex justify-between">
-              <div className="text-2xl">
-                {aboutText?.split("\n").map((line, index) => (
-                  <AnimatedTextLines
-                    key={index}
-                    text={line}
-                    className={
-                      "text-lg md:text-xl lg:text-2xl 3xl:text-3xl text-foreground"
-                    }
-                  />
-                ))}
+              <div className="flex flex-col justify-between items-start">
+                <div className="text-2xl">
+                  {aboutText?.split("\n").map((line, index) => (
+                    <AnimatedTextLines
+                      key={index}
+                      text={line}
+                      className={
+                        "text-lg md:text-xl lg:text-2xl 3xl:text-3xl text-foreground"
+                      }
+                    />
+                  ))}
+                </div>
+                <InteractiveHoverButton className="border-2 border-primary px-6 py-4 text-2xl text-primary">
+                  <Link to={"contact"} smooth offset={0} duration={2000}>
+                    Contact Me
+                  </Link>
+                </InteractiveHoverButton>
               </div>
               <img
                 ref={imageRef}

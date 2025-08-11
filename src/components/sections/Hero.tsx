@@ -5,6 +5,8 @@ import gsap from "gsap";
 import RotatingText from "../ui/RotatingText";
 import { InteractiveHoverButton } from "../ui/interactive-hover-button";
 import { useMediaQuery } from "react-responsive";
+import { services, servicesDesc } from "@/constants";
+import { Link } from "react-scroll";
 
 const Hero = () => {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -57,13 +59,7 @@ const Hero = () => {
                 <h1 className="text-xl md:text-5xl 2xl:text-7xl 3xl:text-8xl font-bold text-white flex items-center gap-4">
                   Hello, I'm a
                   <RotatingText
-                    texts={[
-                      "Frontend",
-                      "Web",
-                      "Mobile",
-                      "Backend",
-                      "Freelance",
-                    ]}
+                    texts={services}
                     className="px-2 sm:px-2 md:px-3 bg-foreground text-primary overflow-hidden py-0.5 sm:py-1 md:py-2 justify-center rounded-lg"
                     interval={3000}
                     stagger={0.08}
@@ -77,13 +73,7 @@ const Hero = () => {
 
               <div className="text-xl md:text-2xl text-gray-300 max-w-3xl">
                 <RotatingText
-                  texts={[
-                    "Crafting user-friendly interfaces",
-                    "Building impactful web solutions",
-                    "Designing intuitive mobile apps",
-                    "Developing robust backend systems",
-                    "Providing exceptional freelance services",
-                  ]}
+                  texts={servicesDesc}
                   interval={4000}
                   splitBy="words"
                   stagger={0.08}
@@ -94,7 +84,9 @@ const Hero = () => {
 
               <div className="flex space-x-4 md:mt-12">
                 <InteractiveHoverButton className="border-2 border-primary px-6 py-4 text-2xl text-primary">
-                  Contact Me
+                  <Link to={"contact"} smooth offset={0} duration={2000}>
+                    Contact Me
+                  </Link>
                 </InteractiveHoverButton>
                 <InteractiveHoverButton
                   className="border-2 border-primary px-6 py-4 text-2xl text-primary"
@@ -123,13 +115,7 @@ const Hero = () => {
                 <h1 className="text-xl md:text-5xl 2xl:text-7xl 3xl:text-8xl font-bold text-white flex items-center gap-4">
                   Hello, I'm a
                   <RotatingText
-                    texts={[
-                      "Frontend",
-                      "Web",
-                      "Mobile",
-                      "Backend",
-                      "Freelance",
-                    ]}
+                    texts={services}
                     className="px-2 sm:px-2 md:px-3 bg-foreground text-primary overflow-hidden py-0.5 sm:py-1 md:py-2 justify-center rounded-lg"
                     interval={3000}
                     stagger={0.08}
@@ -143,13 +129,7 @@ const Hero = () => {
 
               <div className="text-lg md:text-2xl text-gray-300 max-w-3xl">
                 <RotatingText
-                  texts={[
-                    "Crafting user-friendly interfaces",
-                    "Building impactful web solutions",
-                    "Designing intuitive mobile apps",
-                    "Developing robust backend systems",
-                    "Providing exceptional freelance services",
-                  ]}
+                  texts={servicesDesc}
                   interval={4000}
                   splitBy="words"
                   stagger={0.08}
@@ -168,6 +148,11 @@ const Hero = () => {
                 >
                   Resume
                 </InteractiveHoverButton>
+              </div>
+              <div className="flex space-x-4 md:mt-12">
+                <p className="text-sm text-gray-300">
+                  For a better experience, use a larger screen
+                </p>
               </div>
             </div>
           </div>

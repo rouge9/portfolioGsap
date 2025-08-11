@@ -156,12 +156,12 @@ export const slugs = [
   "flutter",
   "android",
   "html5",
-  "css3",
+  "css",
   "nodedotjs",
   "express",
   "nextdotjs",
   "prisma",
-  "amazonaws",
+  "tailwindcss",
   "postgresql",
   "firebase",
   "nginx",
@@ -173,10 +173,16 @@ export const slugs = [
   "jira",
   "github",
   "gitlab",
-  "visualstudiocode",
   "figma",
 ];
 
+export const services = ["Web", "Mobile", "Freelance"];
+
+export const servicesDesc = [
+  "Building impactful web solutions",
+  "Designing intuitive mobile apps",
+  "Providing exceptional freelance services",
+];
 export const text = `HI! I’m Robel,
 a multidisciplinary Developer
 with years of experience

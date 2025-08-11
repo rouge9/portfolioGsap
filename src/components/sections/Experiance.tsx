@@ -12,7 +12,7 @@ const Experiance = () => {
       {!isMobile ? (
         <>
           <h1 className="text-8xl px-12 font-semibold text-foreground">
-            Experiance
+            Experience
           </h1>
           <div className="p-24 space-y-16">
             <ExperianceCards />
