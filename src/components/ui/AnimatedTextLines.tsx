@@ -1,10 +1,23 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
-export const AnimatedTextLines = ({ text, className }) => {
-  const containerRef = useRef(null);
-  const lineRefs = useRef([]);
-  const lines = text.split("\n").filter((line) => line.trim() !== "");
+
+interface AnimatedTextLinesProps {
+  text: string;
+  className?: string;
+}
+
+export const AnimatedTextLines = ({
+  text,
+  className,
+}: AnimatedTextLinesProps) => {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const lineRefs = useRef<(HTMLSpanElement | null)[]>([]);
+
+  // Explicitly type line param as string
+  const lines: string[] = text
+    .split("\n")
+    .filter((line: string) => line.trim() !== "");
 
   useGSAP(() => {
     if (!containerRef.current || lineRefs.current.length === 0) return;
@@ -28,11 +41,11 @@ export const AnimatedTextLines = ({ text, className }) => {
 
   return (
     <div ref={containerRef} className={className}>
-      {lines.map((line, index) => (
+      {lines.map((line: string, index: number) => (
         <span
           key={index}
-          ref={(el) => {
-            if (el) lineRefs.current[index] = el;
+          ref={(el: HTMLSpanElement | null) => {
+            lineRefs.current[index] = el; // Just assign, no return
           }}
           className="block leading-relaxed tracking-wide text-pretty"
         >

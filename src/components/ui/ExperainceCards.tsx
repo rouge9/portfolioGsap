@@ -5,25 +5,20 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/all";
 import { experianceData } from "@/constants";
 
-type ExperianceCardsProps = {
-  sectionRef: React.RefObject<HTMLElement>;
-};
-export default function ExperainceCards({ sectionRef }: ExperianceCardsProps) {
+export default function ExperainceCards() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const imageRefs = useRef<HTMLDivElement[]>([]);
-  const textRefs = useRef<HTMLDivElement[]>([]);
+  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const textRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   useGSAP(() => {
-    // Pin only the outer container
     ScrollTrigger.create({
       trigger: containerRef.current,
       start: "top 10%",
-      end: `+=${experianceData.length * 120}%`, // longer scroll range
+      end: `+=${experianceData.length * 120}%`,
       scrub: true,
       pin: true,
     });
 
-    // IMAGE + BG TIMELINE
     const tlImages = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
@@ -33,36 +28,22 @@ export default function ExperainceCards({ sectionRef }: ExperianceCardsProps) {
       },
     });
 
-    experianceData.forEach((slide, i) => {
+    experianceData.forEach((_, i) => {
       gsap.set(imageRefs.current[i], {
         clipPath: "polygon(0 100%, 100% 100%, 100% 100%, 0% 100%)",
         opacity: 0,
       });
 
-      // Background first
-      // tlImages.to(containerRef.current, {
-      //   backgroundColor: slide.bg,
-      //   ease: "power2.inOut",
-      // });
-
-      // if (!sectionRef.current) return; // or skip animation until ready
-
-      // tlImages.to(sectionRef.current!, {
-      //   backgroundColor: slide.bg,
-      //   ease: "power2.inOut",
-      // });
-
-      // Then image
       tlImages.to(
         imageRefs.current[i],
         {
           clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
           opacity: 1,
-          duration: 1.2, // slower image reveal
+          duration: 1.2,
           ease: "power3.out",
         },
         ">-0.5"
-      ); // overlap for smooth flow
+      );
 
       if (i < experianceData.length - 1) {
         tlImages.to(
@@ -76,7 +57,6 @@ export default function ExperainceCards({ sectionRef }: ExperianceCardsProps) {
       }
     });
 
-    // TEXT TIMELINE
     const tlTexts = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.current,
@@ -97,7 +77,7 @@ export default function ExperainceCards({ sectionRef }: ExperianceCardsProps) {
           ease: "power3.out",
         },
         i === 0 ? 0 : ">-0.6"
-      ); // sync with images
+      );
 
       if (i < experianceData.length - 1) {
         tlTexts.to(
@@ -121,7 +101,9 @@ export default function ExperainceCards({ sectionRef }: ExperianceCardsProps) {
         {experianceData.map((item, index) => (
           <div
             key={index}
-            ref={(el) => (textRefs.current[index] = el!)}
+            ref={(el) => {
+              textRefs.current[index] = el!;
+            }}
             className="absolute top-0 left-0 w-full h-full flex flex-col justify-between max-w-xl"
           >
             <div></div>
@@ -163,7 +145,9 @@ export default function ExperainceCards({ sectionRef }: ExperianceCardsProps) {
         {experianceData.map((item, index) => (
           <div
             key={index}
-            ref={(el) => (imageRefs.current[index] = el!)}
+            ref={(el) => {
+              imageRefs.current[index] = el!;
+            }}
             className="absolute inset-0 image-clip"
           >
             <img

@@ -24,9 +24,9 @@ export const useGSAPRotatingText = ({
 }: UseGSAPRotatingTextOptions) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const currentIndex = useRef(0);
-  const timelineRef = useRef<gsap.core.Timeline>();
-  const intervalRef = useRef<NodeJS.Timeout>();
-  const ctx = useRef<gsap.Context>();
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const ctx = useRef<gsap.Context | null>(null);
 
   // Split text into elements
   const splitText = useCallback(

@@ -6,11 +6,11 @@ import { email, navLinks, socials } from "@/constants";
 import ScrambledText from "../ui/ScrambledText";
 
 const NavBar = () => {
-  const navRef = useRef(null);
-  const linksRef = useRef([]);
-  const contactRef = useRef(null);
-  const topLineRef = useRef(null);
-  const bottomLineRef = useRef(null);
+  const navRef = useRef<HTMLDivElement | null>(null);
+  const linksRef = useRef<(HTMLDivElement | null)[]>([]);
+  const contactRef = useRef<HTMLDivElement | null>(null);
+  const topLineRef = useRef<HTMLSpanElement | null>(null);
+  const bottomLineRef = useRef<HTMLSpanElement | null>(null);
   const tl = useRef<gsap.core.Timeline | null>(null);
   const iconTl = useRef<gsap.core.Timeline | null>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -89,11 +89,11 @@ const NavBar = () => {
 
   const toggleMenu = () => {
     if (isOpen) {
-      tl.current.reverse();
-      iconTl.current.reverse();
+      tl.current?.reverse();
+      iconTl.current?.reverse();
     } else {
-      tl.current.play();
-      iconTl.current.play();
+      tl.current?.play();
+      iconTl.current?.play();
     }
     setIsOpen(!isOpen);
   };
@@ -105,7 +105,12 @@ const NavBar = () => {
       >
         <div className="flex flex-col  text-5xl gap-y-2 xl:text-6xl 3xl:text-8xl">
           {navLinks.map((section, index) => (
-            <div key={index} ref={(el) => (linksRef.current[index] = el)}>
+            <div
+              key={index}
+              ref={(el: HTMLDivElement | null) => {
+                linksRef.current[index] = el;
+              }}
+            >
               <Link
                 className="transition-all duration-300 cursor-pointer hover:text-foreground/80"
                 to={`${section}`}

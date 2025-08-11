@@ -2,10 +2,8 @@ import ExperianceCards from "../ui/ExperainceCards";
 import { useMediaQuery } from "react-responsive";
 import { experianceData } from "@/constants";
 import { Badge } from "../ui/badge";
-import { useRef } from "react";
 
 const Experiance = () => {
-  const sectionRef = useRef<HTMLElement>(null);
   const isMobile = useMediaQuery({
     query: "(max-width: 640px)",
   });
@@ -17,7 +15,7 @@ const Experiance = () => {
             Experiance
           </h1>
           <div className="p-24 space-y-16">
-            <ExperianceCards sectionRef={sectionRef} />
+            <ExperianceCards />
           </div>
         </>
       ) : (

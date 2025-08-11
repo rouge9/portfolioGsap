@@ -3,7 +3,10 @@ import { ArrowRight, Download } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface InteractiveHoverButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {}
+  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  children: React.ReactNode;
+  download?: boolean; // <-- explicitly add download here
+}
 
 export const InteractiveHoverButton = React.forwardRef<
   HTMLButtonElement,
