@@ -109,7 +109,7 @@ const About = () => {
                 ref={imageRef}
                 src="/photo.jpg"
                 alt="man"
-                className="w-xs 3xl:w-sm h-xs rounded-3xl"
+                className="w-xs 3xl:w-sm h-[500px] rounded-3xl"
               />
             </div>
           </div>
