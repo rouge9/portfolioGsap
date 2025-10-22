@@ -146,7 +146,14 @@ const Hero = () => {
                   className="border-2 border-primary px-2 py-2 text-2xl text-primary"
                   download={true}
                 >
-                  Resume
+                  <a
+                    href={"./Resume.pdf"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download
+                  >
+                    Resume
+                  </a>
                 </InteractiveHoverButton>
               </div>
               <div className="flex space-x-4 md:mt-12">
