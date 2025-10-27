@@ -92,7 +92,16 @@ const Hero = () => {
                   className="border-2 border-primary px-6 py-4 text-2xl text-primary"
                   download={true}
                 >
-                  Resume
+                  <a
+                    href={
+                      "https://raw.githubusercontent.com/rouge9/Portfolio/main/assets/download/Resume%20.pdf"
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download
+                  >
+                    Resume
+                  </a>
                 </InteractiveHoverButton>
               </div>
             </div>
