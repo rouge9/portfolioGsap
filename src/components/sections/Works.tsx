@@ -189,7 +189,7 @@ const Works = () => {
           </div>
         </section>
       ) : (
-        <section className="h-full w-full overflow-x-hidden">
+        <section id="work" className="h-full w-full overflow-x-hidden">
           <h1 className="text-xl md:text-4xl lg:text-7xl  3xl:text-8xl px-12 font-semibold text-foreground">
             Works
           </h1>

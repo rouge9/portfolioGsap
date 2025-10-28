@@ -10,7 +10,7 @@ import ContactSummary from "./components/sections/ContactSummary";
 import Experiance from "./components/sections/Experiance";
 import Footer from "./components/sections/Footer";
 import Skills from "./components/sections/Skills";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Loader from "./components/ui/Loader";
 import { useMediaQuery } from "react-responsive";
 
@@ -36,6 +36,14 @@ function App() {
   const isMobile = useMediaQuery({
     query: "(max-width: 640px)",
   });
+
+  useEffect(() => {
+    if (isTablet && isLoading) {
+      setIsLoading(false);
+    }
+  }, [isTablet, isLoading]);
+
+  console.log(isLoading);
 
   return (
     <main className="">

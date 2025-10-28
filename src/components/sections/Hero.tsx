@@ -108,7 +108,7 @@ const Hero = () => {
           </div>
         </div>
       ) : (
-        <div className="w-full h-[600px] p-4">
+        <div id="hero" className="w-full h-[600px] p-4">
           <div className="relative w-full h-full border-4 border-primary rounded-[4rem] overflow-hidden">
             <div className="absolute inset-0 w-full h-full">
               <LetterGlitch
