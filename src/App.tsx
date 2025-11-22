@@ -1,7 +1,7 @@
 import gsap from "gsap";
 import Hero from "./components/sections/Hero";
 import NavBar from "./components/shared/NavBar";
-import { ScrollSmoother, ScrollTrigger } from "gsap/all";
+import { ScrollSmoother, ScrollTrigger, SplitText } from "gsap/all";
 import { useGSAP } from "@gsap/react";
 import About from "./components/sections/About";
 import ServiceSummary from "./components/sections/ServiceSummary";
@@ -14,7 +14,7 @@ import { useEffect, useState } from "react";
 import Loader from "./components/ui/Loader";
 import { useMediaQuery } from "react-responsive";
 
-gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother, SplitText);
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);

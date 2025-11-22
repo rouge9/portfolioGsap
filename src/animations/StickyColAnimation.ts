@@ -1,0 +1,188 @@
+import gsap from "gsap";
+import { ScrollTrigger, SplitText } from "gsap/all";
+
+export const StickyColAnimation = () => {
+  const initTextSplit = () => {
+    const textElements = document.querySelectorAll(".col-3 p, .col-3 h1");
+    textElements.forEach((element) => {
+      const split = new SplitText(element, {
+        type: "lines",
+        linesClass: "line",
+      });
+      console.log(split);
+
+      split.lines.forEach((line) => {
+        line.innerHTML = `<span>${line.textContent}</span>`;
+      });
+    });
+  };
+
+  initTextSplit();
+
+  gsap.set(".col-3 .col-content-wrapper .line span ", {
+    y: "0%",
+    opacity: 1,
+  });
+  gsap.set(".col-3 .col-content-wrapper-2  .line span", {
+    y: "-125%",
+    opacity: 0,
+  });
+
+  gsap.set(".col-3 .col-content-wrapper .col-badge-wrapper .col-badge", {
+    y: "0%",
+    opacity: 1,
+  });
+  gsap.set(".col-3 .col-content-wrapper-2 .col-badge-wrapper .col-badge", {
+    y: "-125%",
+    opacity: 0,
+  });
+  gsap.set(".col-3 .col-content-wrapper .col-badge-wrapper .col-badge-circle", {
+    y: "0%",
+    opacity: 1,
+  });
+  gsap.set(
+    ".col-3 .col-content-wrapper-2 .col-badge-wrapper .col-badge-circle",
+    {
+      y: "-125%",
+      opacity: 0,
+    }
+  );
+
+  let currentPhase = 0;
+
+  ScrollTrigger.create({
+    trigger: ".sticky-cols",
+    start: "top top",
+    end: `+=${window.innerHeight * 3}px`,
+    pin: true,
+    pinSpacing: true,
+    onUpdate: (self) => {
+      const progress = self.progress;
+
+      if (progress >= 0.25 && currentPhase === 0) {
+        currentPhase = 1;
+
+        gsap.to(".col-1", { opacity: 0, scale: 0.75, duration: 0.75 });
+        gsap.to(".col-2", { x: "0%", duration: 0.75 });
+        gsap.to(".col-3", { y: "0%", duration: 0.75 });
+
+        gsap.to(".col-img-1 img", { scale: 1.25, duration: 0.75 });
+        gsap.to(".col-img-2", {
+          clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)",
+          duration: 0.75,
+        });
+        gsap.to(".col-img-2 img", { scale: 1, duration: 0.75 });
+      }
+
+      if (progress >= 0.5 && currentPhase === 1) {
+        currentPhase = 2;
+
+        gsap.to(".col-2", { opacity: 0, scale: 0.75, duration: 0.75 });
+        gsap.to(".col-3", { x: "0%", duration: 0.75 });
+        gsap.to(".col-4", { y: "0%", duration: 0.75 });
+
+        gsap.to(".col-3 .col-content-wrapper  .line span", {
+          y: "-125%",
+          duration: 0.75,
+          opacity: 0,
+        });
+        gsap.to(".col-3 .col-content-wrapper-2 .line span", {
+          y: "0%",
+          duration: 0.75,
+          delay: 0.5,
+          opacity: 1,
+        });
+
+        gsap.to(".col-3 .col-content-wrapper .col-badge-wrapper .col-badge", {
+          y: "-125%",
+          opacity: 0,
+          duration: 0.75,
+        });
+        gsap.to(".col-3 .col-content-wrapper-2 .col-badge-wrapper .col-badge", {
+          y: "0%",
+          opacity: 1,
+          duration: 0.75,
+        });
+        gsap.set(
+          ".col-3 .col-content-wrapper .col-badge-wrapper .col-badge-circle",
+          {
+            y: "-125%",
+            opacity: 0,
+            duration: 0.75,
+          }
+        );
+        gsap.set(
+          ".col-3 .col-content-wrapper-2 .col-badge-wrapper .col-badge-circle",
+          {
+            y: "0%",
+            opacity: 1,
+            duration: 0.75,
+          }
+        );
+      }
+
+      if (progress < 0.25 && currentPhase === 1) {
+        currentPhase = 0;
+
+        gsap.to(".col-1", { opacity: 1, scale: 1, duration: 0.75 });
+        gsap.to(".col-2", { x: "100%", duration: 0.75 });
+        gsap.to(".col-3", { y: "100%", duration: 0.75 });
+
+        gsap.to(".col-img-1 img", { scale: 1, duration: 0.75 });
+        gsap.to(".col-img-2", {
+          clipPath: "polygon(0% 0, 100% 0, 100% 0%, 0% 0%)",
+          duration: 0.75,
+        });
+        gsap.to(".col-img-2 img", { scale: 1.25, duration: 0.75 });
+      }
+
+      if (progress < 0.5 && currentPhase === 2) {
+        currentPhase = 1;
+
+        gsap.to(".col-2", { opacity: 1, scale: 1, duration: 0.75 });
+        gsap.to(".col-3", { x: "100%", duration: 0.75 });
+        gsap.to(".col-4", { y: "100%", duration: 0.75 });
+
+        gsap.to(".col-3 .col-content-wrapper .line span", {
+          y: "0%",
+          duration: 0.75,
+          delay: 0.5,
+          opacity: 1,
+        });
+        gsap.to(".col-3 .col-content-wrapper-2  .line span", {
+          y: "-125%",
+          duration: 0.75,
+          opacity: 0,
+        });
+
+        gsap.to(".col-3 .col-content-wrapper .col-badge-wrapper .col-badge", {
+          y: "0%",
+          opacity: 1,
+          duration: 0.75,
+        });
+        gsap.to(".col-3 .col-content-wrapper-2 .col-badge-wrapper .col-badge", {
+          y: "-125%",
+          opacity: 0,
+          duration: 0.75,
+        });
+
+        gsap.set(
+          ".col-3 .col-content-wrapper .col-badge-wrapper .col-badge-circle",
+          {
+            y: "0%",
+            opacity: 1,
+            duration: 0.75,
+          }
+        );
+        gsap.set(
+          ".col-3 .col-content-wrapper-2 .col-badge-wrapper .col-badge-circle",
+          {
+            y: "-125%",
+            opacity: 0,
+            duration: 0.75,
+          }
+        );
+      }
+    },
+  });
+};

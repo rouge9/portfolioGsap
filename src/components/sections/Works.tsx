@@ -102,7 +102,7 @@ const Works = () => {
   return (
     <>
       {!isMobile ? (
-        <section id="work" className="h-screen py-24 space-y-12">
+        <section id="work" className="h-screen py-24 3xl:space-y-12">
           <h1
             id="project"
             className="text-xl md:text-4xl lg:text-7xl  3xl:text-8xl px-12 font-semibold text-foreground"

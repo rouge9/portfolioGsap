@@ -1,22 +1,20 @@
-import ExperianceCards from "../ui/ExperainceCards";
 import { useMediaQuery } from "react-responsive";
 import { experianceData } from "@/constants";
 import { Badge } from "../ui/badge";
+import StickyCols from "../ui/StickyCols";
 
 const Experiance = () => {
   const isMobile = useMediaQuery({
     query: "(max-width: 640px)",
   });
   return (
-    <section id="experience" className="pt-24 3xl:pt-0">
+    <section id="experience" className="pt-24 2xl:pt-0 3xl:pt-0 sticky-cols">
       {!isMobile ? (
         <>
           <h1 className="text-8xl px-12 font-semibold text-foreground">
             Experience
           </h1>
-          <div className="p-24 space-y-16">
-            <ExperianceCards />
-          </div>
+          <StickyCols />
         </>
       ) : (
         <div>
@@ -63,7 +61,7 @@ const Experiance = () => {
                             {String(experianceData.length).padStart(2, "0")}
                           </div>
                           <h3
-                            className={`text-xl sm:text-2xl md:text-3xl font-bold ${item.textColor} leading-tight`}
+                            className={`text-xl sm:text-2xl md:text-3xl font-bold text-foreground leading-tight`}
                           >
                             {item.title}
                           </h3>
