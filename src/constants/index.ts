@@ -15,6 +15,21 @@ export const email = "robelged1992@gmail.com";
 export const projects = [
   {
     id: 1,
+    name: "MadeUp Studio Demo",
+    description:
+      "Landing page for a fictional creative studio called MadeUp Studio. Showcasing their portfolio, services, and team members with a modern and sleek design.",
+    href: "https://madeup-studio.pages.dev/",
+    image: "/assets/projects/madeup-sudio.png",
+    bgImage: "/assets/backgrounds/back.png",
+    frameworks: [
+      { id: 1, name: "React + vite" },
+      { id: 2, name: "Typescript" },
+      { id: 3, name: "Tailwind CSS" },
+      { id: 4, name: "Gsap" },
+    ],
+  },
+  {
+    id: 1,
     name: "Skal Demo",
     description:
       "Manage your projects, collaborate with your team, and track progress -- all in one beautiful, easy-to-use workspace.",
