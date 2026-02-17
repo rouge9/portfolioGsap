@@ -29,7 +29,7 @@ export const projects = [
     ],
   },
   {
-    id: 1,
+    id: 2,
     name: "Skal Demo",
     description:
       "Manage your projects, collaborate with your team, and track progress -- all in one beautiful, easy-to-use workspace.",
@@ -47,7 +47,7 @@ export const projects = [
     ],
   },
   {
-    id: 2,
+    id: 3,
     name: "InoGen Demo",
     description:
       "InnoGen is a modern, fast and ai powered image manipulation and generation tool. It is a perfect tool for designers, developers and anyone who needs to a quick image resoultion restoration or image generation fill with ai.",
@@ -63,7 +63,7 @@ export const projects = [
     ],
   },
   {
-    id: 3,
+    id: 4,
     name: "Expanse demo",
     description:
       "The app offers a range of features designed to simplify budgeting, track spending, and achieve financial goals. With fully customizable categories, real-time budget monitoring,and insightful reports.An online store specializing in rare and decorative plants with a clean, user-friendly interface.",
@@ -78,7 +78,7 @@ export const projects = [
     ],
   },
   {
-    id: 4,
+    id: 5,
     name: "SocioBlog demo",
     description:
       " A social media app built using a MERN stack. It has a user authentication system, a post feed,a profile page and supports Dark and Light mode.",
@@ -93,7 +93,7 @@ export const projects = [
     ],
   },
   {
-    id: 5,
+    id: 6,
     name: "Star Painting demo",
     description:
       " A landing Page for a painting company built with React and Tailwind CSS. It has a contact form, Map functionality and gallery section.",
@@ -107,19 +107,19 @@ export const projects = [
       { id: 4, name: "Framer-motion" },
     ],
   },
-  {
-    id: 6,
-    name: "Green Bank demo",
-    description: " landing Page for a Green Bank built with React and Tailwind",
-    href: "https://greenbanklp.netlify.app/",
-    image: "/assets/projects/greenBank.jpg",
-    bgImage: "/assets/backgrounds/table.jpg",
-    frameworks: [
-      { id: 1, name: "React" },
-      { id: 2, name: "Node.js" },
-      { id: 3, name: "Tailwind CSS" },
-    ],
-  },
+  // {
+  //   id: 7,
+  //   name: "Green Bank demo",
+  //   description: " landing Page for a Green Bank built with React and Tailwind",
+  //   href: "https://greenbanklp.netlify.app/",
+  //   image: "/assets/projects/greenBank.jpg",
+  //   bgImage: "/assets/backgrounds/table.jpg",
+  //   frameworks: [
+  //     { id: 1, name: "React" },
+  //     { id: 2, name: "Node.js" },
+  //     { id: 3, name: "Tailwind CSS" },
+  //   ],
+  // },
   // {
   //   id: 7,
   //   name: "Link Summarizer demo",
