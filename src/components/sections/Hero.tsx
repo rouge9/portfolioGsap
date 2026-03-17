@@ -108,7 +108,7 @@ const Hero = () => {
           </div>
         </div>
       ) : (
-        <div id="hero" className="w-full h-[600px] p-4">
+        <div id="hero" className="sticky z-0 top-0 w-full h-[700px] p-4">
           <div className="relative w-full h-full border-4 border-primary rounded-[4rem] overflow-hidden">
             <div className="absolute inset-0 w-full h-full">
               <LetterGlitch
@@ -147,9 +147,11 @@ const Hero = () => {
                 />
               </div>
 
-              <div className="flex space-x-4 md:mt-12">
-                <InteractiveHoverButton className="border-2 border-primary px-2 py-2 text-2xl text-primary">
-                  Contact Me
+              <div className="flex space-x-4 md:mt-12 scale-75">
+                <InteractiveHoverButton className="border-2 border-primary px-2 py-0 text-2xl text-primary">
+                  <Link to={"contact"} smooth offset={0} duration={2000}>
+                    Contact Me
+                  </Link>
                 </InteractiveHoverButton>
                 <InteractiveHoverButton
                   className="border-2 border-primary px-6 py-4 text-2xl text-primary"

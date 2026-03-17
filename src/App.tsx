@@ -43,7 +43,9 @@ function App() {
     }
   }, [isTablet, isLoading]);
 
-  console.log(isLoading);
+  useEffect(() => {
+    document.body.style.overflow = isLoading && !isTablet ? "hidden" : "";
+  }, [isLoading, isTablet]);
 
   return (
     <main className="">
@@ -51,7 +53,7 @@ function App() {
         <Loader onLoadingComplete={handleLoadingComplete} />
       )}
       {!isLoading && <NavBar />}
-      <div id="smooth-wrapper">
+      <div id="smooth-wrapper" className="">
         <div id="smooth-content">
           <div className="bg-foreground">
             <Hero />

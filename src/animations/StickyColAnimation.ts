@@ -9,7 +9,6 @@ export const StickyColAnimation = () => {
         type: "lines",
         linesClass: "line",
       });
-      console.log(split);
 
       split.lines.forEach((line) => {
         line.innerHTML = `<span>${line.textContent}</span>`;
@@ -45,7 +44,7 @@ export const StickyColAnimation = () => {
     {
       y: "-125%",
       opacity: 0,
-    }
+    },
   );
 
   let currentPhase = 0;
@@ -109,7 +108,7 @@ export const StickyColAnimation = () => {
             y: "-125%",
             opacity: 0,
             duration: 0.75,
-          }
+          },
         );
         gsap.set(
           ".col-3 .col-content-wrapper-2 .col-badge-wrapper .col-badge-circle",
@@ -117,7 +116,7 @@ export const StickyColAnimation = () => {
             y: "0%",
             opacity: 1,
             duration: 0.75,
-          }
+          },
         );
       }
 
@@ -172,7 +171,7 @@ export const StickyColAnimation = () => {
             y: "0%",
             opacity: 1,
             duration: 0.75,
-          }
+          },
         );
         gsap.set(
           ".col-3 .col-content-wrapper-2 .col-badge-wrapper .col-badge-circle",
@@ -180,7 +179,7 @@ export const StickyColAnimation = () => {
             y: "-125%",
             opacity: 0,
             duration: 0.75,
-          }
+          },
         );
       }
     },

@@ -41,7 +41,7 @@ const About = () => {
           scrub: true,
         },
         ease: "none",
-      }
+      },
     );
 
     gsap.set(imageRef.current, {
@@ -124,7 +124,7 @@ const About = () => {
       ) : (
         <div
           id="about"
-          className="bg-background w-full p-4 mt-4 rounded-t-[2rem]"
+          className="relative z-10 bg-background w-full p-4 -mt-20 rounded-t-[3rem]"
         >
           <div className="w-full rounded-4xl border-2 border-muted p-4 md:p-24">
             {/* <div className="h-screen"></div> */}
