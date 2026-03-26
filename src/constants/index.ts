@@ -146,6 +146,7 @@ export const experianceData = [
     textColor: "text-white",
     textColorMuted: "text-gray-300",
     year: "current",
+    href: "https://lmis.gov.et/",
   },
   {
     field: "Senior Frontend Developer",
@@ -157,6 +158,7 @@ export const experianceData = [
     textColor: "text-white",
     textColorMuted: "text-gray-300",
     year: "2024",
+    href: "https://www.onespace.et/",
   },
   {
     field: "Software Developer",
@@ -167,6 +169,7 @@ export const experianceData = [
     textColor: "text-white",
     textColorMuted: "text-gray-300",
     year: "2022",
+    href: "http://www.danenergyethiopia.com/",
   },
 ];
 

@@ -21,13 +21,19 @@ export const StickyCols: React.FC = () => {
         </div>
         <div className="col col-2 absolute w-1/2 h-full will-change-transform translate-x-full">
           <div className="col-img col-img-1 w-full h-full p-2 absolute top-0 left-0">
-            <div className="col-img-wrapper relative w-full h-full rounded-2xl overflow-hidden">
-              <img
-                className="w-full h-full object-fill"
-                src={experianceData[0].image}
-                alt="art"
-              />
-            </div>
+            <a
+              href={experianceData[0]?.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="col-img-wrapper relative w-full h-full rounded-2xl overflow-hidden">
+                <img
+                  className="w-full h-full object-fill"
+                  src={experianceData[0].image}
+                  alt="art"
+                />
+              </div>
+            </a>
           </div>
           <div
             className="col-img col-img-2 w-full h-full p-2 absolute top-0 left-0"
@@ -35,13 +41,19 @@ export const StickyCols: React.FC = () => {
               clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)",
             }}
           >
-            <div className="col-img-wrapper relative w-full h-full rounded-2xl overflow-hidden">
-              <img
-                className="w-full h-full object-fill"
-                src={experianceData[1].image}
-                alt="art"
-              />
-            </div>
+            <a
+              href={experianceData[1]?.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="col-img-wrapper relative w-full h-full rounded-2xl overflow-hidden">
+                <img
+                  className="w-full h-full object-fill"
+                  src={experianceData[1].image}
+                  alt="art"
+                />
+              </div>
+            </a>
           </div>
         </div>
         <div className="col col-3 absolute w-1/2 h-full will-change-transform translate-full p-2">
@@ -54,13 +66,19 @@ export const StickyCols: React.FC = () => {
         </div>
         <div className="col col-4 absolute w-1/2 h-full will-change-transform translate-full">
           <div className="col-img relative w-full h-full p-2">
-            <div className="col-img-wrapper relative w-full h-full rounded-2xl overflow-hidden">
-              <img
-                className="w-full h-full object-fill"
-                src={experianceData[2].image}
-                alt="art"
-              />
-            </div>
+            <a
+              href={experianceData[2]?.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <div className="col-img-wrapper relative w-full h-full rounded-2xl overflow-hidden">
+                <img
+                  className="w-full h-full object-fill"
+                  src={experianceData[2].image}
+                  alt="art"
+                />
+              </div>
+            </a>
           </div>
         </div>
       </div>
@@ -80,6 +98,7 @@ const StickyTextCol: React.FC<StickyTextColProps> = ({
   index,
   total,
 }) => {
+  console.log(item);
   return (
     <div className="absolute top-0 left-0 w-full h-full flex flex-col justify-between max-w-xl px-12 py-28">
       <div></div>

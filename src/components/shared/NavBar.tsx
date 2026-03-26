@@ -38,7 +38,7 @@ const NavBar = () => {
           duration: 0.5,
           ease: "power2.out",
         },
-        "<"
+        "<",
       )
       .to(
         contactRef.current,
@@ -48,7 +48,7 @@ const NavBar = () => {
           duration: 0.5,
           ease: "power2.out",
         },
-        "<+0.2"
+        "<+0.2",
       );
 
     iconTl.current = gsap
@@ -67,7 +67,7 @@ const NavBar = () => {
           duration: 0.3,
           ease: "power2.inOut",
         },
-        "<"
+        "<",
       );
   }, []);
 
@@ -117,6 +117,7 @@ const NavBar = () => {
                 smooth
                 offset={0}
                 duration={2000}
+                onClick={toggleMenu}
               >
                 <ScrambledText
                   className="scrambled-text-demo text-foreground"
