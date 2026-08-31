@@ -58,7 +58,7 @@ const Works = () => {
         clipPath: "polygon(0 0, 100% 0, 100% 100%, 0% 100%)",
         duration: 0.15,
         ease: "power2.out",
-      }
+      },
     );
 
     gsap.to(previewRef.current, {
@@ -174,7 +174,7 @@ const Works = () => {
             {createPortal(
               <div
                 ref={previewRef}
-                className="fixed -top-2/6 left-0 z-50 overflow-hidden  rounded-3xl pointer-events-none 3xl:w-[960px] 3xl:h-[540px] lg:w-[720px] 2xl:h-[405px] hidden md:block opacity-100"
+                className="fixed -top-2/6 left-0 z-50 overflow-hidden rounded-2xl pointer-events-none md:w-[280px] md:h-[160px] lg:w-[400px] lg:h-[225px] xl:w-[500px] xl:h-[280px] 2xl:w-[600px] 2xl:h-[338px] 3xl:w-[720px] 3xl:h-[405px] hidden md:block opacity-100"
               >
                 {currentIndex !== null && (
                   <img
@@ -184,7 +184,7 @@ const Works = () => {
                   />
                 )}
               </div>,
-              document.getElementById("preview-root") as HTMLElement
+              document.getElementById("preview-root") as HTMLElement,
             )}
           </div>
         </section>

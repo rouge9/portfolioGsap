@@ -15,6 +15,24 @@ export const email = "robelged1992@gmail.com";
 export const projects = [
   {
     id: 1,
+    name: "Madeup Project Managment Tool Demo",
+    description:
+      "Manage your projects, collaborate with your team, and track progress -- all in one beautiful, easy-to-use workspace.",
+    href: "https://made-up-project-mgt-tool.pages.dev/",
+    image: "/assets/projects/skal.png",
+    bgImage: "/assets/backgrounds/back.png",
+    frameworks: [
+      { id: 1, name: "React + vite" },
+      { id: 2, name: "Typescript" },
+      { id: 3, name: "Tailwind CSS" },
+      { id: 4, name: "Three.js" },
+      { id: 5, name: "Node.js" },
+      { id: 6, name: "Nest. js" },
+      { id: 7, name: "PostgreSQL " },
+    ],
+  },
+  {
+    id: 2,
     name: "MadeUp Studio Demo",
     description:
       "Landing page for a fictional creative studio called MadeUp Studio. Showcasing their portfolio, services, and team members with a modern and sleek design.",
@@ -26,24 +44,6 @@ export const projects = [
       { id: 2, name: "Typescript" },
       { id: 3, name: "Tailwind CSS" },
       { id: 4, name: "Gsap" },
-    ],
-  },
-  {
-    id: 2,
-    name: "Skal Demo",
-    description:
-      "Manage your projects, collaborate with your team, and track progress -- all in one beautiful, easy-to-use workspace.",
-    href: "https://skal.pages.dev/",
-    image: "/assets/projects/skal.png",
-    bgImage: "/assets/backgrounds/back.png",
-    frameworks: [
-      { id: 1, name: "React + vite" },
-      { id: 2, name: "Typescript" },
-      { id: 3, name: "Tailwind CSS" },
-      { id: 4, name: "Three.js" },
-      { id: 5, name: "Node.js" },
-      { id: 6, name: "Express.js" },
-      { id: 7, name: "MongoDB" },
     ],
   },
   {
