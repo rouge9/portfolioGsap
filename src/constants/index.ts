@@ -51,7 +51,7 @@ export const projects = [
     name: "InoGen Demo",
     description:
       "InnoGen is a modern, fast and ai powered image manipulation and generation tool. It is a perfect tool for designers, developers and anyone who needs to a quick image resoultion restoration or image generation fill with ai.",
-    href: "https://innogen-ql64.onrender.com/",
+    href: "https://innogen.robelged1992.workers.dev/",
     image: "/assets/projects/InnoGen.png",
     bgImage: "/assets/backgrounds/back.png",
     frameworks: [
